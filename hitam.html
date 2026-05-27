@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HITAM ERP — Fixed Version</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome (cdnjs) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      :root {
+        --brand-green: #00833d;
+        --bg-white: #ffffff;
+        --text-dark: #212121;
+        --text-muted: #6c757d;
+        --soft-green: #e6f2eb;
+        /* Card icon color palette for student tiles */
+        --icon-red: #e74c3c;
+        --icon-green: #27ae60;
+        --icon-purple: #8e44ad;
+        --icon-blue: #2980b9;
+        --icon-orange: #e67e22;
+        --icon-teal: #16a085;
+        --icon-pink: #d81b60;
+        --icon-amber: #f39c12;
+
+        --radius: 14px;
+        --radius-sm: 10px;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.12);
+
+        --transition: all 0.28s ease;
+        --container: 1200px;
+        --focus-ring: 2px solid #0b7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto,
+          Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+        color: var(--text-dark);
+        background: var(--bg-white);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .fade-in {
+        animation: fadeIn 0.5s ease both;
+      }
+
+      .fade-out {
+        animation: fadeOut 0.4s ease both;
+      }
+
+      .slide-up {
+        animation: slideUp 0.5s ease both;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeOut {
+        from {
+          opacity: 1;
+        }
+
+        to {
+          opacity: 0;
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(12px);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      #app {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header.app-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #fff;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: var(--shadow-sm);
+        padding: 12px 20px;
+        display: none;
+      }
+
+      .header-inner {
+        max-width: var(--container);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        color: var(--brand-green);
+        letter-spacing: 0.3px;
+      }
+
+      .brand .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--brand-green);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-sm);
+        font-weight: 700;
+      }
+
+      .user-area {
+        position: relative;
+      }
+
+      .user-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        transition: var(--transition);
+        background: #fff;
+      }
+
+      .user-btn:hover {
+        background: var(--soft-green);
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--brand-green), #06a357);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+
+      .user-meta {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      .user-name {
+        font-weight: 600;
+      }
+
+      .user-role {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .dropdown {
+        position: absolute;
+        right: 0;
+        top: 48px;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 12px;
+        box-shadow: var(--shadow-md);
+        min-width: 220px;
+        display: none;
+        overflow: hidden;
+      }
+
+      .dropdown a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        color: #2c2c2c;
+        transition: var(--transition);
+      }
+
+      .dropdown a:hover {
+        background: var(--soft-green);
+      }
+
+      .dropdown .icon {
+        color: var(--brand-green);
+        width: 18px;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 24px 20px;
+      }
+
+      #splash {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        z-index: 1000;
+      }
+
+      .splash-card {
+        width: min(980px, 92vw);
+        border-radius: 20px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: var(--shadow-lg);
+        padding: 28px;
+        background: #fff;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 28px;
+      }
+
+      .splash-left h1 {
+        margin: 0 0 12px 0;
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--brand-green);
+        letter-spacing: 0.3px;
+      }
+
+      .splash-left p.sub {
+        margin: 0 0 16px;
+        color: var(--text-muted);
+      }
+
+      .about-card {
+        background: var(--soft-green);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      .about-row {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 10px 0;
+        color: #2b2b2b;
+      }
+
+      .about-row i {
+        color: var(--brand-green);
+        margin-top: 3px;
+      }
+
+      .cta {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 999px;
+        padding: 12px 18px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .btn-primary {
+        background: var(--brand-green);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        filter: brightness(0.95);
+      }
+
+      .btn-outline {
+        background: #fff;
+        border: 1px solid var(--brand-green);
+        color: var(--brand-green);
+      }
+
+      .btn-outline:hover {
+        background: var(--soft-green);
+      }
+
+      .splash-right {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        justify-content: center;
+      }
+
+      .fact {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .fact i {
+        color: var(--brand-green);
+      }
+
+      #auth {
+        display: none;
+      }
+
+      .login-wrap {
+        min-height: calc(100vh - 0px);
+        display: grid;
+        place-items: center;
+        padding: 38px 16px;
+        background: linear-gradient(180deg, #fff, #f7faf8 50%, #fff);
+      }
+
+      .login-card {
+        width: min(460px, 95vw);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: var(--shadow-md);
+        padding: 24px;
+      }
+
+      .login-card h2 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--brand-green);
+      }
+
+      .login-card p {
+        margin: 0 0 18px;
+        color: var(--text-muted);
+      }
+
+      .form-row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 12px 0;
+      }
+
+      label {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      input[type="number"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="date"],
+      select,
+      textarea {
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        outline: none;
+        transition: var(--transition);
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--brand-green);
+        box-shadow: 0 0 0 4px rgba(0, 131, 61, 0.12);
+      }
+
+      .error {
+        color: #b00020;
+        font-size: 13px;
+        margin-top: 6px;
+        display: none;
+      }
+
+      .helper {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 8px;
+      }
+
+      @media (max-width: 920px) {
+        .splash-card {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      #dashboard {
+        display: none;
+      }
+
+      .chat-fab {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--brand-green);
+        color: #fff;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-lg);
+        z-index: 30;
+        transition: var(--transition);
+      }
+
+      .chat-fab:hover {
+        transform: translateY(-2px);
+      }
+
+      .mini-modal {
+        position: fixed;
+        right: 20px;
+        bottom: 90px;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 14px;
+        box-shadow: var(--shadow-md);
+        padding: 14px 16px;
+        max-width: 260px;
+        display: none;
+        z-index: 40;
+      }
+
+      .student-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .tile {
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 140px;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        will-change: transform;
+      }
+
+      .tile:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .tile::after {
+        content: "";
+        position: absolute;
+        inset: auto -30% -30% auto;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: radial-gradient(
+          closest-side,
+          rgba(0, 131, 61, 0.18),
+          rgba(0, 131, 61, 0)
+        );
+        transform: translate(20px, 20px) scale(0.9);
+        filter: blur(0.5px);
+        transition: var(--transition);
+        z-index: -1;
+      }
+
+      .tile:hover::after {
+        transform: translate(10px, 10px) scale(1);
+        opacity: 1;
+      }
+
+      .tile .icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 18px;
+        z-index: 1;
+        box-shadow: inset 0 -8px 20px rgba(255, 255, 255, 0.15),
+          inset 0 8px 20px rgba(0, 0, 0, 0.06);
+      }
+
+      .tile h3 {
+        margin: 4px 0 0 0;
+        font-size: 14px;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .tile p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .tile .cta {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--brand-green);
+        font-weight: 600;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: var(--transition);
+      }
+
+      .tile:hover .cta {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .tile .cta i {
+        font-size: 12px;
+      }
+
+      .icon.red {
+        background: linear-gradient(135deg, #e74c3c, #ff6b5e);
+      }
+
+      .icon.green {
+        background: linear-gradient(135deg, #27ae60, #2ecc71);
+      }
+
+      .icon.purple {
+        background: linear-gradient(135deg, #8e44ad, #b07ccf);
+      }
+
+      .icon.blue {
+        background: linear-gradient(135deg, #2980b9, #3fa1de);
+      }
+
+      .icon.orange {
+        background: linear-gradient(135deg, #e67e22, #ff9f43);
+      }
+
+      .icon.teal {
+        background: linear-gradient(135deg, #16a085, #27d3c0);
+      }
+
+      .icon.pink {
+        background: linear-gradient(135deg, #d81b60, #ff5fa2);
+      }
+
+      .icon.amber {
+        background: linear-gradient(135deg, #f39c12, #ffbf47);
+      }
+
+      .admin-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+
+      .uploader {
+        border: 2px dashed rgba(0, 0, 0, 0.12);
+        padding: 16px;
+        border-radius: 14px;
+        background: #fff;
+      }
+
+      .uploader.drag {
+        background: var(--soft-green);
+      }
+
+      .note {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .inline {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: var(--soft-green);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow: auto;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 12px;
+        background: #fff;
+      }
+
+      table.data {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      table.data thead th {
+        position: sticky;
+        top: 0;
+        background: #f6fbf8;
+        color: #2b2b2b;
+        text-align: left;
+        padding: 10px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      table.data tbody td {
+        padding: 10px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      table.data tr:hover {
+        background: var(--soft-green);
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: var(--soft-green);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        font-size: 12px;
+      }
+
+      .editable {
+        background: #fff8e1;
+        border-radius: 6px;
+        padding: 2px 6px;
+        outline: none;
+      }
+
+      .editable:focus {
+        box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.35);
+      }
+
+      .present-cell {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .sticky-head thead th {
+        position: sticky;
+        top: 0;
+        background: #f6fbf8;
+        z-index: 1;
+      }
+
+      .tt-grid {
+        display: grid;
+        grid-template-columns: 80px repeat(5, 1fr);
+        grid-auto-rows: 54px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .tt-head,
+      .tt-time,
+      .tt-cell {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        border-right: 1px solid rgba(0, 0, 0, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+      }
+
+      .tt-head {
+        background: #f6fbf8;
+        font-weight: 700;
+      }
+
+      .tt-time {
+        background: #fafafa;
+        color: #555;
+      }
+
+      .tt-cell {
+        position: relative;
+      }
+
+      .tt-course {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: var(--soft-green);
+        font-weight: 600;
+        color: #2b2b2b;
+      }
+
+      .tt-cell:hover {
+        background: #f9fdfb;
+      }
+
+      @media (max-width: 700px) {
+        .tt-grid {
+          grid-template-columns: 60px repeat(5, 1fr);
+        }
+
+        .tt-course {
+          font-size: 12px;
+          padding: 4px 8px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        table.data thead {
+          display: none;
+        }
+
+        table.data,
+        table.data tbody,
+        table.data tr,
+        table.data td {
+          display: block;
+          width: 100%;
+        }
+
+        table.data tr {
+          border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        table.data td {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        table.data td::before {
+          content: attr(data-label);
+          font-weight: 600;
+          color: #333;
+          margin-right: 10px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .student-grid {
+          gap: 14px;
+          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+      }
+
+      *:focus {
+        outline: none;
+      }
+
+      :focus-visible {
+        outline: var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .btn:focus-visible,
+      .tile:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        box-shadow: 0 0 0 3px rgba(0, 131, 61, 0.25);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app">
+      <!-- Header (shown post-login) -->
+      <header class="app-header" id="appHeader">
+        <div class="header-inner">
+          <div class="brand" aria-label="HITAM ERP">
+            <div class="logo">H</div>
+            <div>HITAM ERP Portal</div>
+          </div>
+          <div class="user-area">
+            <button
+              id="userBtn"
+              class="user-btn"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <div class="avatar" id="avatarLetters">HI</div>
+              <div class="user-meta">
+                <span class="user-name" id="headerUserName">User</span>
+                <span class="user-role" id="headerUserRole">Role</span>
+              </div>
+              <i class="fa fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <nav
+              class="dropdown"
+              id="userMenu"
+              role="menu"
+              aria-label="User Menu"
+            >
+              <a href="#" data-nav="profile"
+                ><i class="fa fa-id-badge icon" aria-hidden="true"></i>
+                Profile</a
+              >
+              <a href="#" data-nav="change-password"
+                ><i class="fa fa-key icon" aria-hidden="true"></i> Change
+                Password</a
+              >
+              <a href="#" data-nav="logout"
+                ><i
+                  class="fa fa-right-from-bracket icon"
+                  aria-hidden="true"
+                ></i>
+                Logout</a
+              >
+            </nav>
+          </div>
+        </div>
+      </header>
+      <!-- Splash Screen -->
+      <section id="splash" class="fade-in" role="region" aria-label="Welcome">
+        <div class="splash-card slide-up">
+          <div class="splash-left">
+            <h1>HITAM — Hyderabad Institute of Technology and Management</h1>
+            <p class="sub">
+              An autonomous, NAAC A+ and NBA accredited institution affiliated
+              to JNTUH, approved by AICTE. Established in 2001.
+            </p>
+            <div class="about-card">
+              <div class="about-row">
+                <i class="fa fa-building-columns" aria-hidden="true"></i>
+                <div>
+                  <strong>Affiliation:</strong> Jawaharlal Nehru Technological
+                  University Hyderabad (JNTUH).
+                </div>
+              </div>
+              <div class="about-row">
+                <i class="fa fa-ribbon" aria-hidden="true"></i>
+                <div>
+                  <strong>Accreditation:</strong> NAAC Grade A+ and NBA
+                  accredited programs; AICTE approved.
+                </div>
+              </div>
+              <div class="about-row">
+                <i class="fa fa-calendar-check" aria-hidden="true"></i>
+                <div>
+                  <strong>Established:</strong> 2001 (formerly Royal College of
+                  Engineering).
+                </div>
+              </div>
+              <div class="about-row">
+                <i class="fa fa-leaf" aria-hidden="true"></i>
+                <div>
+                  <strong>Campus:</strong> Silver-rated green building
+                  recognition (LEED, USGBC).
+                </div>
+              </div>
+            </div>
+            <div class="cta">
+              <button id="proceedBtn" class="btn btn-primary">
+                Proceed to Login
+                <i class="fa fa-arrow-right" aria-hidden="true"></i>
+              </button>
+              <button id="learnMoreBtn" class="btn btn-outline">
+                Learn More
+              </button>
+            </div>
+          </div>
+          <div class="splash-right">
+            <div class="fact">
+              <i class="fa fa-school" aria-hidden="true"></i>
+              <div>
+                <strong>Location:</strong> Medchal, Hyderabad, Telangana.
+              </div>
+            </div>
+            <div class="fact">
+              <i class="fa fa-globe" aria-hidden="true"></i>
+              <div>
+                <strong>Official Site:</strong> hitam.org (as per JNTUH
+                listing).
+              </div>
+            </div>
+            <div class="fact">
+              <i class="fa fa-phone" aria-hidden="true"></i>
+              <div>
+                <strong>Contact (JNTUH listing):</strong> +91 95737 14385.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Auth View -->
+      <section id="auth" role="region" aria-label="Authentication">
+        <div class="login-wrap">
+          <div class="login-card slide-up">
+            <h2>Login to HITAM ERP</h2>
+            <p>Enter User ID and Password to continue.</p>
+            <form id="loginForm" novalidate>
+              <div class="form-row">
+                <label for="userId">User ID</label>
+                <input
+                  id="userId"
+                  type="text"
+                  placeholder="e.g., admin1 or 21HP1A0501"
+                  autocomplete="username"
+                />
+              </div>
+              <div class="form-row">
+                <label for="password">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  placeholder="Enter password"
+                  autocomplete="current-password"
+                />
+              </div>
+              <div class="form-row">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  style="width: 100%"
+                >
+                  Sign In
+                </button>
+                <div id="loginError" class="error">
+                  Invalid credentials. Please try again.
+                </div>
+                <div class="helper">
+                  For demo: admin1/password, faculty1/password,
+                  21HP1A0501/password.
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <!-- Main Dashboard Area (populated post-login) -->
+      <main id="dashboard" role="main" aria-live="polite">
+        <div class="container" id="dashboardRoot">
+          <!-- Role-specific dashboards render here -->
+        </div>
+      </main>
+      <!-- Chat widget -->
+      <button class="chat-fab" id="chatFab" aria-label="Chat (disabled)">
+        <i class="fa fa-comment"></i>
+      </button>
+      <div
+        class="mini-modal"
+        id="chatModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="chatModalTitle"
+      >
+        <div id="chatModalTitle" style="font-weight: 700; margin-bottom: 6px">
+          Coming Soon
+        </div>
+        <div>
+          Thanks for your interest! This feature is in development and will be
+          available soon.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- 1. STATE & CONFIGURATION ---
+
+        let currentUser = null;
+        const PERSIST_KEY = "hitam_erp_mockdb_v1";
+
+        // Central in-memory store for all app data
+        const mockDatabase = {
+          meta: {
+            appName: "HITAM ERP",
+            version: "1.0.0-fixed",
+            lastUpdated: new Date().toISOString(),
+          },
+          users: {
+            admins: Array.from(
+              {
+                length: 10,
+              },
+              (_, i) => ({
+                id: `admin${i + 1}`,
+                name: `Administrator ${i + 1}`,
+                role: "Admin",
+                password: "password",
+              })
+            ),
+            faculty: [
+              {
+                id: "faculty1",
+                name: "Dr. Anand Kumar",
+                role: "Faculty",
+                password: "password",
+                branch: "CSE",
+                email: "anand.kumar@hitam.org",
+              },
+            ],
+            students: [
+              {
+                id: "21HP1A0501",
+                name: "DANDA RAJASHEKAR REDDY",
+                role: "Student",
+                password: "password",
+                branch: "CSE (AI & ML)",
+                rollNo: "21HP1A0501",
+                year: "III",
+                section: "A",
+                profile: {
+                  personal: {
+                    dob: "2004-05-10",
+                    gender: "Male",
+                    bloodGroup: "O+",
+                  },
+                  contact: {
+                    phone: "+91-9000000000",
+                    email: "21HP1A0501@hitam.org",
+                    address: "Medchal, Hyderabad",
+                  },
+                  guardian: {
+                    name: "Parent Name",
+                    relation: "Father",
+                    phone: "+91-9000000001",
+                  },
+                },
+                academics: {
+                  attendance: 91,
+                  marks: [
+                    {
+                      subject: "Data Structures",
+                      score: 84,
+                    },
+                    {
+                      subject: "DBMS",
+                      score: 78,
+                    },
+                    {
+                      subject: "ML",
+                      score: 88,
+                    },
+                  ],
+                  backlogs: [],
+                },
+                library: {
+                  booksBorrowed: [],
+                },
+              },
+            ],
+          },
+          assignments: [],
+          classes: {
+            "CSE-A-III": {
+              name: "CSE-A-III",
+              students: ["21HP1A0501"],
+              faculty: ["faculty1"],
+            },
+          },
+          fees: [],
+          salaries: [],
+          attendance: {},
+          feedback: [],
+          tickets: [],
+          payments: [],
+        };
+
+        const studentFeatures = [
+          {
+            key: "profile",
+            title: "PROFILE / BIO-DATA",
+            desc: "View personal and academic details",
+            icon: "fa-id-card",
+            color: "green",
+          },
+          {
+            key: "attendance",
+            title: "ATTENDANCE",
+            desc: "Check attendance records",
+            icon: "fa-user-check",
+            color: "blue",
+          },
+          {
+            key: "marks",
+            title: "MARKS",
+            desc: "View internal and external marks",
+            icon: "fa-chart-line",
+            color: "purple",
+          },
+          {
+            key: "timetable",
+            title: "TIME TABLE",
+            desc: "Daily and weekly schedule",
+            icon: "fa-calendar-days",
+            color: "teal",
+          },
+          {
+            key: "fees",
+            title: "FEE DETAILS",
+            desc: "View fee status and dues",
+            icon: "fa-receipt",
+            color: "orange",
+          },
+          {
+            key: "payment",
+            title: "ONLINE PAYMENT",
+            desc: "Pay fees online",
+            icon: "fa-credit-card",
+            color: "red",
+          },
+          {
+            key: "calendar",
+            title: "ACADEMIC CALENDAR",
+            desc: "Term dates and events",
+            icon: "fa-calendar-alt",
+            color: "amber",
+          },
+          {
+            key: "register",
+            title: "ACADEMIC REGISTER",
+            desc: "Academic records overview",
+            icon: "fa-book",
+            color: "pink",
+          },
+          {
+            key: "assignmentsReport",
+            title: "ASSIGNMENTS REPORT",
+            desc: "Submitted and graded assignments",
+            icon: "fa-file-alt",
+            color: "green",
+          },
+          {
+            key: "classAssignments",
+            title: "CLASS ASSIGNMENTS",
+            desc: "Active assignments to do",
+            icon: "fa-list-check",
+            color: "blue",
+          },
+          {
+            key: "backlogs",
+            title: "BACKLOGS",
+            desc: "Pending subjects and attempts",
+            icon: "fa-exclamation-circle",
+            color: "red",
+          },
+          {
+            key: "performance",
+            title: "PERFORMANCE",
+            desc: "Present and past performance",
+            icon: "fa-gauge-high",
+            color: "purple",
+          },
+          {
+            key: "lessonPlan",
+            title: "LESSON PLAN (AI)",
+            desc: "AI-powered study planner",
+            icon: "fa-wand-magic-sparkles",
+            color: "teal",
+          },
+          {
+            key: "topics",
+            title: "TOPICS COVERED",
+            desc: "Syllabus coverage tracker",
+            icon: "fa-list-ul",
+            color: "orange",
+          },
+          {
+            key: "libraryBooks",
+            title: "LIBRARY BOOKS",
+            desc: "Borrowed books and dues",
+            icon: "fa-book-bookmark",
+            color: "green",
+          },
+          {
+            key: "bookSearch",
+            title: "BOOK SEARCH",
+            desc: "Find books in catalog",
+            icon: "fa-magnifying-glass",
+            color: "blue",
+          },
+          {
+            key: "projectSearch",
+            title: "PROJECT SEARCH",
+            desc: "Explore past projects",
+            icon: "fa-flask",
+            color: "pink",
+          },
+          {
+            key: "resources",
+            title: "RESOURCES",
+            desc: "Study materials and links",
+            icon: "fa-cloud-download-alt",
+            color: "amber",
+          },
+          {
+            key: "complaint",
+            title: "COMPLAINT/SUGGESTION",
+            desc: "Raise an issue or suggest",
+            icon: "fa-comment-dots",
+            color: "green",
+          },
+          {
+            key: "feedback",
+            title: "FEEDBACK",
+            desc: "Submit course feedback",
+            icon: "fa-clipboard-check",
+            color: "purple",
+          },
+          {
+            key: "changeContact",
+            title: "CHANGE MOBILE/EMAIL",
+            desc: "Update contact details",
+            icon: "fa-pen",
+            color: "teal",
+          },
+          {
+            key: "directory",
+            title: "DIRECTORY",
+            desc: "Contacts and departments",
+            icon: "fa-address-book",
+            color: "orange",
+          },
+          {
+            key: "examSchedule",
+            title: "EXAM SCHEDULE",
+            desc: "Upcoming examinations",
+            icon: "fa-clock",
+            color: "red",
+          },
+          {
+            key: "transport",
+            title: "TRANSPORT REQUEST",
+            desc: "Bus pass and route support",
+            icon: "fa-bus",
+            color: "blue",
+          },
+        ];
+
+        const GEMINI_API_URL =
+          "https://generativelanguage.googleapis.com/v1beta/models";
+        let GEMINI_MODEL_STUDY = "gemini-2.5-flash-preview-05-20";
+
+        const RETRY_CONFIG = {
+          maxRetries: 5,
+          baseDelay: 500,
+          jitter: true,
+          multiplier: 1.6,
+          hardTimeoutMs: 24000,
+        };
+
+        // --- 2. UTILITY FUNCTIONS ---
+
+        const qs = (sel, root = document) => root.querySelector(sel);
+        const qsa = (sel, root = document) =>
+          Array.from(root.querySelectorAll(sel));
+
+        const a11yValidate = {
+          setError(input, msg) {
+            let err = input.nextElementSibling;
+            if (!err || !err.classList.contains("error")) {
+              err = document.createElement("div");
+              err.className = "error";
+              input.parentElement.appendChild(err);
+            }
+            input.setAttribute("aria-invalid", "true");
+            err.textContent = msg;
+            err.style.display = "block";
+            err.setAttribute("aria-live", "assertive");
+          },
+          clearError(input) {
+            input.removeAttribute("aria-invalid");
+            const err = input.nextElementSibling;
+            if (err && err.classList.contains("error")) {
+              err.textContent = "";
+              err.style.display = "none";
+            }
+          },
+        };
+
+        function debounce(fn, delay = 300) {
+          let t;
+          return (...args) => {
+            clearTimeout(t);
+            t = setTimeout(() => fn.apply(this, args), delay);
+          };
+        }
+
+        // --- 3. DATA PERSISTENCE ---
+
+        function persistDB() {
+          try {
+            localStorage.setItem(PERSIST_KEY, JSON.stringify(mockDatabase));
+          } catch (e) {
+            console.warn("Could not persist data to localStorage:", e);
+          }
+        }
+
+        function loadPersistedDB() {
+          try {
+            const raw = localStorage.getItem(PERSIST_KEY);
+            if (raw) {
+              const data = JSON.parse(raw);
+              Object.assign(mockDatabase, data);
+              if (data.users) {
+                Object.assign(mockDatabase.users, data.users);
+              }
+            }
+          } catch (e) {
+            console.warn("Could not load persisted data:", e);
+          }
+        }
+
+        // --- 4. API & ASYNC HELPERS ---
+
+        async function sleep(ms) {
+          return new Promise((r) => setTimeout(r, ms));
+        }
+
+        async function fetchWithBackoff(fn, opts = {}) {
+          const {
+            maxRetries = RETRY_CONFIG.maxRetries,
+            baseDelay = RETRY_CONFIG.baseDelay,
+            jitter = RETRY_CONFIG.jitter,
+            multiplier = RETRY_CONFIG.multiplier,
+            hardTimeoutMs = RETRY_CONFIG.hardTimeoutMs,
+          } = opts;
+          let attempt = 0;
+          const start = Date.now();
+          while (true) {
+            try {
+              const res = await Promise.race([
+                fn(),
+                new Promise((_, rej) =>
+                  setTimeout(
+                    () => rej(new Error("Request timed out")),
+                    hardTimeoutMs
+                  )
+                ),
+              ]);
+              return res;
+            } catch (err) {
+              attempt++;
+              if (attempt > maxRetries) throw err;
+              if (err && err.status && err.status < 500 && err.status !== 429) {
+                throw err;
+              }
+              let delay = baseDelay * Math.pow(2, attempt) * multiplier;
+              if (jitter) {
+                delay = Math.round(delay * (0.7 + Math.random() * 0.6));
+              }
+              const elapsed = Date.now() - start;
+              if (elapsed + delay > hardTimeoutMs * (maxRetries + 1)) break;
+              await sleep(delay);
+            }
+          }
+          throw new Error("Retry budget exceeded");
+        }
+
+        async function callGeminiJSON(model, input) {
+          const apiKey = (
+            window.GEMINI_API_KEY ||
+            localStorage.getItem("GEMINI_API_KEY") ||
+            ""
+          ).trim();
+          if (!apiKey)
+            throw new Error("Missing Gemini API key in runtime environment.");
+
+          const url = `${GEMINI_API_URL}/${encodeURIComponent(
+            model
+          )}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const payload = {
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text: input,
+                  },
+                ],
+              },
+            ],
+          };
+
+          const res = await fetch(url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+
+          if (!res.ok) {
+            const txt = await res.text().catch(() => "");
+            const error = new Error(`Gemini error ${res.status}: ${txt}`);
+            error.status = res.status;
+            throw error;
+          }
+
+          const data = await res.json();
+          const text =
+            data?.candidates?.[0]?.content?.parts
+              ?.map((p) => p.text)
+              .join("\n") || "";
+          return text;
+        }
+
+        function buildStudyPlanPrompt({
+          studentName,
+          subject,
+          timeframe,
+          branch = "CSE (AI & ML)",
+        }) {
+          return [
+            "You are an academic tutor at HITAM. Create a day-by-day study plan.",
+            `Student: ${studentName || "Student"}`,
+            `Branch: ${branch}`,
+            `Subject: ${subject}`,
+            `Timeframe: ${timeframe}`,
+            "Constraints:",
+            "- 2–3 hours per day.",
+            "- Include specific topics, short practice tasks, and periodic revision.",
+            "- Keep tone supportive and actionable.",
+            "Output format:",
+            "- Use headings per day and bullet points for tasks.",
+          ].join("\n");
+        }
+
+        function buildRemarkPrompt({ name, attendance, marks, backlogs }) {
+          return [
+            "Role: Professor at HITAM providing concise, constructive remarks.",
+            `Student: ${name}`,
+            `Attendance: ${attendance}%`,
+            `Marks: ${(marks || [])
+              .map((m) => `${m.subject}:${m.score}`)
+              .join(", ")}`,
+            `Backlogs: ${backlogs?.length || 0}`,
+            "Guidelines:",
+            "- 4–5 remarks.",
+            "- Be supportive and specific with next steps.",
+            "- Avoid judgmental language.",
+            "Format:",
+            "- Numbered list of remarks.",
+          ].join("\n");
+        }
+
+        // --- 5. CORE APP LOGIC & ROUTING ---
+
+        function findUserById(userId) {
+          const { admins, faculty, students } = mockDatabase.users;
+          let u = admins.find((x) => x.id === userId);
+          if (u) return u;
+          u = faculty.find((x) => x.id === userId);
+          if (u) return u;
+          u = students.find((x) => x.id === userId);
+          if (u) return u;
+          return null;
+        }
+
+        function initializeSession(user) {
+          qs("#appHeader").style.display = "block";
+          qs("#dashboard").style.display = "block";
+          qs("#auth").style.display = "none";
+          qs("#chatFab").style.display = "flex";
+          qs("#headerUserName").textContent = user.name || user.id;
+          qs("#headerUserRole").textContent = user.role;
+          qs("#avatarLetters").textContent = (user.name || user.id)
+            .split(" ")
+            .map((s) => s[0])
+            .join("")
+            .slice(0, 2)
+            .toUpperCase();
+          persistDB();
+        }
+
+        function handleLogin(e) {
+          e.preventDefault();
+          const uid = qs("#userId").value.trim();
+          const pw = qs("#password").value.trim();
+          const user = findUserById(uid);
+
+          if (!user || user.password !== pw) {
+            qs("#loginError").style.display = "block";
+            return;
+          }
+
+          qs("#loginError").style.display = "none";
+          currentUser = user;
+          initializeSession(user);
+          renderDashboardFor(user);
+        }
+
+        // --- 6. RENDERING FUNCTIONS ---
+        // NOTE: All render functions are defined here, before the routes object, to prevent reference errors.
+
+        function renderBackBar(title = "Dashboard") {
+          setTimeout(() => markActiveSection(title), 0);
+          return `
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <button class="btn btn-outline" id="backToDash"><i class="fa fa-arrow-left"></i> Back</button>
+            <h2 style="margin:0;color:var(--brand-green)">${title}</h2>
+          </div>
+        `;
+        }
+
+        function hookBackButton() {
+          qs("#backToDash")?.addEventListener("click", () =>
+            routes.dashboard(currentUser)
+          );
+        }
+
+        function renderDashboardFor(user) {
+          if (!user) return;
+          if (user.role === "Student") {
+            renderStudentDashboard(user);
+          } else if (user.role === "Faculty") {
+            renderFacultyDashboard(user);
+          } else if (user.role === "Admin") {
+            renderAdminDashboard(user);
+          } else {
+            qs("#dashboardRoot").innerHTML = `<p>Unknown role</p>`;
+          }
+        }
+
+        function renderPlaceholderPage(key) {
+          const feature = studentFeatures.find((f) => f.key === key) || {
+            title: "Feature",
+          };
+          qs("#dashboardRoot").innerHTML = `
+            ${renderBackBar(feature.title)}
+            <div class="tile slide-up" style="display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;align-items:center;gap:12px">
+                    <div class="icon orange"><i class="fa fa-person-digging"></i></div>
+                    <div>
+                        <div style="font-weight:700">Under Construction</div>
+                        <div class="helper">Thanks for checking in. This section will be available soon.</div>
+                    </div>
+                </div>
+                <ul style="margin:0;padding-left:18px">
+                    <li>Title: <strong>${feature.title}</strong></li>
+                    <li>Key: <code>${key}</code></li>
+                    <li>Tip: Use the Back button to return to the dashboard.</li>
+                </ul>
+            </div>
+        `;
+          hookBackButton();
+        }
+
+        function renderProfile(user) {
+          if (!user) return;
+          if (user.role === "Student") {
+            const s = user;
+            qs("#dashboardRoot").innerHTML = `
+                ${renderBackBar("Student Profile")}
+                <div class="slide-up" style="display:grid;grid-template-columns:1fr 2fr;gap:16px">
+                    <div style="display:flex;flex-direction:column;gap:12px">
+                        <div class="tile">
+                            <div style="display:flex;gap:12px;align-items:center">
+                                <div class="avatar" style="width:64px;height:64px;border-radius:12px;font-size:20px">${(
+                                  s.name || s.id
+                                )
+                                  .split(" ")
+                                  .map((x) => x[0])
+                                  .join("")
+                                  .slice(0, 2)
+                                  .toUpperCase()}</div>
+                                <div>
+                                    <div style="font-weight:700;font-size:18px">${
+                                      s.name
+                                    }</div>
+                                    <div style="color:var(--text-muted)">Roll No: ${
+                                      s.rollNo
+                                    }</div>
+                                    <div style="color:var(--text-muted)">${
+                                      s.branch
+                                    }</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tile">
+                            <div style="font-weight:700;margin-bottom:8px">Personal Details</div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                                <div><strong>DOB:</strong> ${
+                                  s.profile?.personal?.dob || "-"
+                                }</div>
+                                <div><strong>Gender:</strong> ${
+                                  s.profile?.personal?.gender || "-"
+                                }</div>
+                                <div><strong>Blood Group:</strong> ${
+                                  s.profile?.personal?.bloodGroup || "-"
+                                }</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:12px">
+                        <div class="tile">
+                            <div style="font-weight:700;margin-bottom:8px">Contact Information</div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                                <div><strong>Phone:</strong> ${
+                                  s.profile?.contact?.phone || "-"
+                                }</div>
+                                <div><strong>Email:</strong> ${
+                                  s.profile?.contact?.email || "-"
+                                }</div>
+                                <div style="grid-column: 1 / -1"><strong>Address:</strong> ${
+                                  s.profile?.contact?.address || "-"
+                                }</div>
+                            </div>
+                        </div>
+                        <div class="tile">
+                            <div style="font-weight:700;margin-bottom:8px">Parent / Guardian</div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                                <div><strong>Name:</strong> ${
+                                  s.profile?.guardian?.name || "-"
+                                }</div>
+                                <div><strong>Relation:</strong> ${
+                                  s.profile?.guardian?.relation || "-"
+                                }</div>
+                                <div><strong>Phone:</strong> ${
+                                  s.profile?.guardian?.phone || "-"
+                                }</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+          } else {
+            qs("#dashboardRoot").innerHTML = `
+                ${renderBackBar("Profile")}
+                <div class="tile slide-up">
+                    <div style="display:flex;gap:12px;align-items:center">
+                        <div class="avatar" style="width:64px;height:64px;border-radius:12px;font-size:20px">${(
+                          user.name || user.id
+                        )
+                          .split(" ")
+                          .map((x) => x[0])
+                          .join("")
+                          .slice(0, 2)
+                          .toUpperCase()}</div>
+                        <div>
+                            <div style="font-weight:700;font-size:18px">${
+                              user.name || user.id
+                            }</div>
+                            <div style="color:var(--text-muted)">${
+                              user.role
+                            }</div>
+                            <div style="color:var(--text-muted)">${
+                              user.id
+                            }</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+          }
+          hookBackButton();
+        }
+
+        // ... All other render functions ...
+        function renderChangePassword() {
+          /* implementation needed */
+        }
+        function renderAttendance() {
+          /* implementation needed */
+        }
+        function renderMarks() {
+          /* implementation needed */
+        }
+        function renderTimetable() {
+          /* implementation needed */
+        }
+        function renderFees() {
+          /* implementation needed */
+        }
+        function renderAcademicCalendar() {
+          /* implementation needed */
+        }
+        function renderClassAssignments() {
+          /* implementation needed */
+        }
+        function renderAssignmentsReport() {
+          /* implementation needed */
+        }
+        function renderPerformance() {
+          /* implementation needed */
+        }
+        function renderLessonPlanAI() {
+          /* implementation needed */
+        }
+        function renderLibraryBooks() {
+          /* implementation needed */
+        }
+        function renderBookSearch() {
+          /* implementation needed */
+        }
+        function renderDirectory() {
+          /* implementation needed */
+        }
+        function renderFeedback() {
+          /* implementation needed */
+        }
+        function renderComplaint() {
+          /* implementation needed */
+        }
+        function renderOnlinePayment() {
+          /* implementation needed */
+        }
+        function renderExamSchedule() {
+          /* implementation needed */
+        }
+        function renderChangeContact() {
+          /* implementation needed */
+        }
+        function renderSettings() {
+          /* implementation needed */
+        }
+        function renderFacultyAssignments() {
+          /* implementation needed */
+        }
+        function renderFacultyRemarkAssistant() {
+          /* implementation needed */
+        }
+        function renderFacultyMarkAttendance() {
+          /* implementation needed */
+        }
+        function renderFacultyAllotMarks() {
+          /* implementation needed */
+        }
+        function renderFacultySalaryDetails() {
+          /* implementation needed */
+        }
+        function renderBulkUpload() {
+          /* implementation needed */
+        }
+        function renderPasswordReset() {
+          /* implementation needed */
+        }
+        function renderManualCreate() {
+          /* implementation needed */
+        }
+        function renderAdminFeesView() {
+          /* implementation needed */
+        }
+        function renderAdminSalariesView() {
+          /* implementation needed */
+        }
+
+        function mountStudentCards() {
+          const grid = qs("#studentCards");
+          if (!grid) return;
+
+          grid.innerHTML = studentFeatures
+            .map(
+              (f) => `
+          <div class="tile" data-feature="${f.key}" tabindex="0" role="button" aria-label="${f.title}">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="icon ${f.color}"><i class="fa ${f.icon} fa-fw" aria-hidden="true"></i></div>
+              <div>
+                <h3>${f.title}</h3>
+                <p>${f.desc}</p>
+              </div>
+            </div>
+            <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+          </div>
+        `
+            )
+            .join("");
+
+          qsa(".tile", grid).forEach((tile) => {
+            const go = () => {
+              const key = tile.getAttribute("data-feature");
+              const routeFn = routes[key] || (() => renderPlaceholderPage(key));
+              routeFn(currentUser);
+            };
+            tile.addEventListener("click", go);
+            tile.addEventListener("keypress", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                go();
+              }
+            });
+          });
+        }
+
+        function renderStudentDashboard(user) {
+          qs("#dashboardRoot").innerHTML = `
+          <div class="slide-up">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+              <h2 style="margin:0;color:var(--brand-green)">Student Dashboard</h2>
+              <div style="font-size:13px;color:var(--text-muted)">${user.id} - ${user.branch}</div>
+            </div>
+            <div id="studentCards" class="student-grid"></div>
+          </div>
+        `;
+          mountStudentCards();
+
+          const grid = qs("#studentCards");
+          if (grid) {
+            const tile = document.createElement("div");
+            tile.className = "tile";
+            tile.setAttribute("data-feature", "settings");
+            tile.innerHTML = `
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="icon red"><i class="fa fa-gear fa-fw"></i></div>
+              <div>
+                <h3>Settings</h3>
+                <p>Local data and preferences</p>
+              </div>
+            </div>
+            <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+          `;
+            grid.appendChild(tile);
+            tile.addEventListener("click", renderSettings);
+            tile.addEventListener("keypress", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                renderSettings();
+              }
+            });
+          }
+        }
+
+        function renderFacultyDashboard(user) {
+          qs("#dashboardRoot").innerHTML = `
+          ${renderBackBar("Faculty Dashboard")}
+          <div class="slide-up" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+              <div class="tile" data-fac="attendance">
+                  <div style="display:flex;align-items:center;gap:12px">
+                      <div class="icon green"><i class="fa fa-user-check"></i></div>
+                      <div><h3>Mark Attendance</h3><p>Record daily attendance</p></div>
+                  </div>
+                  <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+              </div>
+              <div class="tile" data-fac="marks">
+                  <div style="display:flex;align-items:center;gap:12px">
+                      <div class="icon amber"><i class="fa fa-chart-bar"></i></div>
+                      <div><h3>Allot Marks</h3><p>Enter internal assessment scores</p></div>
+                  </div>
+                  <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+              </div>
+              <div class="tile" data-fac="assignments">
+                  <div style="display:flex;align-items:center;gap:12px">
+                      <div class="icon blue"><i class="fa fa-tasks"></i></div>
+                      <div><h3>Manage Assignments</h3><p>Create and review tasks</p></div>
+                  </div>
+                  <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+              </div>
+              <div class="tile" data-fac="remark">
+                  <div style="display:flex;align-items:center;gap:12px">
+                      <div class="icon purple"><i class="fa fa-comments"></i></div>
+                      <div><h3>AI Remark Assistant</h3><p>Constructive feedback via AI</p></div>
+                  </div>
+                  <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+              </div>
+               <div class="tile" data-fac="salary">
+                  <div style="display:flex;align-items:center;gap:12px">
+                      <div class="icon teal"><i class="fa fa-wallet"></i></div>
+                      <div> <h3>Salary Details</h3> <p>View payslips and statements</p> </div>
+                  </div>
+                  <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+              </div>
+          </div>
+        `;
+          hookBackButton();
+          qsa(".tile[data-fac]").forEach((t) => {
+            t.addEventListener("click", () => {
+              const key = t.getAttribute("data-fac");
+              if (key === "assignments") renderFacultyAssignments();
+              else if (key === "remark") renderFacultyRemarkAssistant();
+              else if (key === "attendance") renderFacultyMarkAttendance();
+              else if (key === "marks") renderFacultyAllotMarks();
+              else if (key === "salary") renderFacultySalaryDetails();
+              else renderPlaceholderPage(key);
+            });
+          });
+        }
+
+        function renderAdminDashboard(user) {
+          qs("#dashboardRoot").innerHTML = `
+            ${renderBackBar("Admin Dashboard")}
+            <div class="admin-grid slide-up">
+                <div class="tile" data-admin="bulk">
+                    <div class="row"><div class="icon blue"><i class="fa fa-file-upload"></i></div><div><h3>Bulk Upload</h3><p>Import Students, Fees, Salaries from Excel/CSV</p></div></div>
+                    <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+                </div>
+                <div class="tile" data-admin="reset">
+                    <div class="row"><div class="icon purple"><i class="fa fa-key"></i></div><div><h3>Reset User Password</h3><p>Reset to default for any ID</p></div></div>
+                    <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+                </div>
+                <div class="tile" data-admin="create">
+                    <div class="row"><div class="icon green"><i class="fa fa-user-plus"></i></div><div><h3>Manual User Creation</h3><p>Add a single Student or Faculty</p></div></div>
+                    <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+                </div>
+                 <div class="tile" data-admin="view-fees">
+                    <div class="row"><div class="icon blue"><i class="fa fa-table"></i></div><div><h3>View Fees</h3><p>Inspect and edit fee records</p></div></div>
+                    <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+                </div>
+                <div class="tile" data-admin="view-salaries">
+                    <div class="row"><div class="icon purple"><i class="fa fa-wallet"></i></div><div><h3>View Salaries</h3><p>Inspect and edit salaries</p></div></div>
+                    <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+                </div>
+                <div class="tile" data-admin="settings">
+                    <div class="row"><div class="icon red"><i class="fa fa-gear"></i></div><div><h3>Settings</h3><p>Data reset and local storage</p></div></div>
+                    <div class="cta">Open <i class="fa fa-arrow-right"></i></div>
+                </div>
+            </div>
+        `;
+          hookBackButton();
+          qsa(".tile[data-admin]").forEach((t) => {
+            t.addEventListener("click", () => {
+              const key = t.getAttribute("data-admin");
+              if (key === "bulk") renderBulkUpload();
+              else if (key === "reset") renderPasswordReset();
+              else if (key === "create") renderManualCreate();
+              else if (key === "view-fees") renderAdminFeesView();
+              else if (key === "view-salaries") renderAdminSalariesView();
+              else if (key === "settings") renderSettings();
+            });
+          });
+        }
+
+        // --- 7. ROUTE DEFINITIONS ---
+
+        const routes = {
+          dashboard: renderDashboardFor,
+          profile: renderProfile,
+          "change-password": renderChangePassword,
+          attendance: renderAttendance,
+          marks: renderMarks,
+          timetable: renderTimetable,
+          fees: renderFees,
+          calendar: renderAcademicCalendar,
+          classAssignments: renderClassAssignments,
+          assignmentsReport: renderAssignmentsReport,
+          performance: renderPerformance,
+          lessonPlan: renderLessonPlanAI,
+          libraryBooks: renderLibraryBooks,
+          bookSearch: renderBookSearch,
+          directory: renderDirectory,
+          feedback: renderFeedback,
+          complaint: renderComplaint,
+          payment: renderOnlinePayment,
+          examSchedule: renderExamSchedule,
+          changeContact: renderChangeContact,
+          settings: renderSettings,
+        };
+
+        // --- 8. EVENT HANDLERS & INITIALIZATION ---
+
+        function attachInitialHandlers() {
+          // Splash screen buttons
+          qs("#proceedBtn")?.addEventListener("click", () => {
+            const splash = qs("#splash");
+            const auth = qs("#auth");
+            splash.classList.add("fade-out");
+            setTimeout(() => {
+              splash.style.display = "none";
+              auth.style.display = "block";
+              auth.classList.add("fade-in");
+              setTimeout(() => qs("#userId")?.focus(), 50);
+            }, 380);
+          });
+
+          qs("#learnMoreBtn")?.addEventListener("click", () => {
+            const card = qs(".about-card");
+            card.style.boxShadow = "0 12px 28px rgba(0,0,0,0.12)";
+            setTimeout(() => (card.style.boxShadow = ""), 420);
+          });
+
+          // Login form
+          qs("#loginForm")?.addEventListener("submit", handleLogin);
+
+          // Header dropdown
+          const userBtn = qs("#userBtn");
+          const userMenu = qs("#userMenu");
+          document.addEventListener("click", (e) => {
+            if (userBtn && userMenu) {
+              const isInside =
+                userBtn.contains(e.target) || userMenu.contains(e.target);
+              if (userBtn.contains(e.target)) {
+                const isOpen = userMenu.style.display === "block";
+                userMenu.style.display = isOpen ? "none" : "block";
+                userBtn.setAttribute("aria-expanded", String(!isOpen));
+              } else if (!isInside) {
+                userMenu.style.display = "none";
+                userBtn.setAttribute("aria-expanded", "false");
+              }
+            }
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if (
+              e.key === "Escape" &&
+              userMenu &&
+              userBtn &&
+              userMenu.style.display === "block"
+            ) {
+              userMenu.style.display = "none";
+              userBtn.setAttribute("aria-expanded", "false");
+              userBtn.focus();
+            }
+          });
+
+          userMenu?.addEventListener("click", (e) => {
+            const link = e.target.closest("a");
+            if (!link) return;
+            e.preventDefault();
+            const action = link.dataset.nav;
+
+            if (action === "logout") {
+              currentUser = null;
+              location.reload();
+              return;
+            }
+
+            const routeFn = routes[action];
+            if (routeFn) {
+              routeFn(currentUser);
+              userMenu.style.display = "none";
+              userBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+
+          // Chat widget
+          enhanceChatModalA11y();
+          addSkipLink();
+          addFooter();
+        }
+
+        function markActiveSection(title) {
+          const back = document.getElementById("backToDash");
+          if (back) {
+            back.setAttribute("aria-describedby", "activeSection");
+            let lab = document.getElementById("activeSection");
+            if (!lab) {
+              lab = document.createElement("span");
+              lab.id = "activeSection";
+              lab.style.position = "absolute";
+              lab.style.left = "-9999px";
+              back.parentElement.appendChild(lab);
+            }
+            lab.textContent = `Currently in ${title}`;
+          }
+        }
+
+        function addSkipLink() {
+          const a = document.createElement("a");
+          a.href = "#dashboardRoot";
+          a.textContent = "Skip to main content";
+          a.style.cssText =
+            "position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:8px 12px;border-radius:8px;z-index:2000";
+          a.addEventListener("focus", () => {
+            a.style.left = "10px";
+          });
+          a.addEventListener("blur", () => {
+            a.style.left = "-9999px";
+          });
+          document.body.insertBefore(a, document.body.firstChild);
+        }
+
+        function addFooter() {
+          const footer = document.createElement("footer");
+          footer.id = "appFooter";
+          footer.setAttribute("role", "contentinfo");
+          footer.style.cssText =
+            "border-top:1px solid rgba(0,0,0,0.06);padding:14px 20px;color:#6c757d;font-size:12px;text-align:center;background:#fff";
+          footer.innerHTML =
+            "HITAM ERP - Demo single-file SPA - Use Settings to clear local data";
+          qs("#app")?.appendChild(footer);
+        }
+
+        function enhanceChatModalA11y() {
+          const modal = qs("#chatModal");
+          const fab = qs("#chatFab");
+          let lastFocus = null;
+
+          function openModal() {
+            lastFocus = document.activeElement;
+            modal.style.display = "block";
+            modal.setAttribute("aria-modal", "true");
+            modal.setAttribute("tabindex", "-1");
+            modal.classList.add("fade-in");
+            modal.focus();
+            setTimeout(() => modal.classList.remove("fade-in"), 350);
+            setTimeout(closeModal, 2200);
+          }
+
+          function closeModal() {
+            modal.style.display = "none";
+            if (lastFocus && lastFocus.focus) lastFocus.focus();
+          }
+
+          fab?.addEventListener("click", (e) => {
+            e.preventDefault();
+            openModal();
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal.style.display === "block") {
+              closeModal();
+            }
+          });
+        }
+
+        // --- APP INITIALIZATION ---
+        loadPersistedDB();
+        attachInitialHandlers();
+      });
+    </script>
+  </body>
+</html>
